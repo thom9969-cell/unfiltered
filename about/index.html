@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Mike Thomas | Unfiltered Advisory LLC</title>
+    <meta name="description" content="Over 25 years on the manufacturing shop floor. Meet Mike Thomas, founder of Unfiltered Advisory LLC — an active operator helping manufacturers scale capacity, flow, and margins.">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink: #111827;
+            --ink-2: #1f2937;
+            --slate: #4b5563;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --soft: #f3f4f6;
+            --paper: #ffffff;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --blue-soft: #dbeafe;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f9fafb;
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button { font: inherit; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            height: 78px;
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-flex {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--blue); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color .15s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+        .btn-primary, .btn-secondary, .btn-outline {
+            display: inline-block;
+            text-decoration: none;
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            color: #fff;
+            background: transparent;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            border-color: #9ca3af;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #111827 55%, #1f2937 100%);
+            color: #fff;
+            padding: 96px 0 88px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 52px;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .hero-grid { grid-template-columns: 7fr 5fr; }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: #93c5fd;
+            background: rgba(37,99,235,.14);
+            border: 1px solid rgba(96,165,250,.35);
+            border-radius: 9999px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            font-size: clamp(38px, 5.4vw, 58px);
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #9ca3af;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .hero p {
+            max-width: 640px;
+            color: #d1d5db;
+            font-size: 18.5px;
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Proof panel */
+        .proof-panel {
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.035);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.18);
+        }
+
+        .proof-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 18px;
+        }
+
+        .proof-stack {
+            display: grid;
+            gap: 12px;
+        }
+
+        .proof-row {
+            display: grid;
+            grid-template-columns: 78px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 8px;
+            background: rgba(0,0,0,.14);
+        }
+
+        .proof-stat {
+            padding: 8px 6px;
+            text-align: center;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #bfdbfe;
+            background: rgba(37,99,235,.18);
+            line-height: 1.15;
+        }
+
+        .proof-row strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .proof-row span {
+            color: #9ca3af;
+            font-size: 12.5px;
+        }
+
+        /* Shared section styles */
+        section.content-sec { padding: 88px 0; }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 10px;
+        }
+
+        .section-header {
+            max-width: 780px;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(30px, 4vw, 40px);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 13px;
+        }
+
+        .section-header p {
+            font-size: 17.5px;
+            line-height: 1.65;
+            color: var(--slate);
+        }
+
+        /* The Short Version */
+        .story-sec {
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        @media (min-width: 900px) {
+            .story-grid { grid-template-columns: 4fr 8fr; }
+        }
+
+        .story-lead h2 {
+            font-size: clamp(28px, 3.4vw, 36px);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .story-callout {
+            border-left: 3px solid var(--blue);
+            padding-left: 16px;
+            color: var(--slate);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .story-body {
+            display: grid;
+            gap: 20px;
+        }
+
+        .story-body p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: #374151;
+        }
+
+        .story-body strong {
+            color: var(--ink);
+        }
+
+        /* Where I've Been */
+        .career-sec {
+            background: var(--soft);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 840px) {
+            .career-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .career-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--blue);
+            border-radius: 0 0 10px 10px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+        }
+
+        .career-card.alt {
+            border-top-color: var(--ink);
+        }
+
+        .career-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .career-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--blue);
+            background: var(--blue-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .career-role {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .career-card h3 {
+            font-size: 21px;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .career-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .career-pill {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink-2);
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        .career-card p {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--slate);
+        }
+
+        .career-card p strong {
+            color: var(--ink);
+        }
+
+        .edu-bar {
+            margin-top: 28px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .edu-bar strong {
+            font-size: 15.5px;
+            color: var(--ink);
+        }
+
+        .edu-bar span {
+            font-size: 14.5px;
+            color: var(--slate);
+        }
+
+        /* How I Work */
+        .work-sec {
+            background: var(--ink);
+            color: #fff;
+            padding: 88px 0;
+        }
+
+        .work-header {
+            max-width: 720px;
+            margin-bottom: 44px;
+        }
+
+        .work-header h2 {
+            font-size: clamp(30px, 4vw, 40px);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .work-header p {
+            color: #9ca3af;
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 820px) {
+            .principles-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .principle-box {
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 28px;
+            background: rgba(255,255,255,.03);
+        }
+
+        .principle-num {
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 900;
+            color: #bfdbfe;
+            background: rgba(37,99,235,.2);
+            margin-bottom: 16px;
+        }
+
+        .principle-box h3 {
+            color: #fff;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .principle-box p {
+            color: #d1d5db;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .contact-sec {
+            background: #fff;
+            text-align: center;
+            padding: 92px 0;
+        }
+
+        .contact-box {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(32px, 4.6vw, 44px);
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .contact-box p {
+            color: var(--slate);
+            font-size: 17px;
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .placeholder-note {
+            margin-top: 16px;
+            color: #9ca3af;
+            font-size: 12.5px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #9ca3af;
+            padding: 28px 0;
+            font-size: 12px;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 760px) {
+            header { height: 70px; }
+            .nav-right .btn-primary { display: none; }
+            .nav-links { gap: 16px; }
+            .hero { padding: 74px 0 66px; }
+            section.content-sec { padding: 68px 0; }
+            .work-sec { padding: 68px 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="/" class="logo">UNFILTERED<span>.</span></a>
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="/#fix">What We Fix</a>
+                    <a href="/#cases">Case Studies</a>
+                    <a href="/about/" class="active" aria-current="page">About</a>
+                </nav>
+                <a href="mailto:mike@unfilteredadvisoryllc.com?subject=Unfiltered%20Advisory%20%E2%80%94%20Operations%20Inquiry" class="btn-primary">
+                    Let's Talk About Your Operation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="badge">About Mike Thomas • Founder</span>
+                    <h1>
+                        Over 25 years on the shop floor.
+                        <span>Zero interest in consultant theater.</span>
+                    </h1>
+                    <p>
+                        I’m Mike Thomas, founder of Unfiltered Advisory LLC. I’m still an active operator, not a career
+                        theorist — focused on giving manufacturing leaders the direct truth about where their floor is
+                        losing time and margin, and building the practical systems that fix it.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="mailto:mike@unfilteredadvisoryllc.com?subject=Unfiltered%20Advisory%20%E2%80%94%20Operations%20Inquiry" class="btn-primary">
+                            Talk About Your Operation
+                        </a>
+                        <a href="/#cases" class="btn-secondary">
+                            View Case Studies
+                        </a>
+                    </div>
+                </div>
+
+                <div class="proof-panel">
+                    <div class="proof-label">Operator Track Record</div>
+                    <div class="proof-stack">
+                        <div class="proof-row">
+                            <div class="proof-stat">25+ Yrs</div>
+                            <div>
+                                <strong>Inside manufacturing since 1999</strong>
+                                <span>Pharma repackaging, automotive, startups, and custom light assembly.</span>
+                            </div>
+                        </div>
+                        <div class="proof-row">
+                            <div class="proof-stat">4x+ Exit</div>
+                            <div>
+                                <strong>Scaled a 50-person lab for acquisition</strong>
+                                <span>~40% higher daily output, 17% lower labor YoY, and 3x+ net profit.</span>
+                            </div>
+                        </div>
+                        <div class="proof-row">
+                            <div class="proof-stat">2.3x Cap</div>
+                            <div>
+                                <strong>3,500 → 8,000 tires/day without CapEx</strong>
+                                <span>Plus 50% more extrusion capacity using existing equipment.</span>
+                            </div>
+                        </div>
+                        <div class="proof-row">
+                            <div class="proof-stat">MBA</div>
+                            <div>
+                                <strong>Norwich University</strong>
+                                <span>Connecting daily shop-floor execution directly to the P&amp;L.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-sec story-sec">
+            <div class="container story-grid">
+                <div class="story-lead">
+                    <div class="eyebrow">The short version</div>
+                    <h2>Built on the floor, not from a slide deck.</h2>
+                    <div class="story-callout">
+                        Most consultants hand you a 60-page binder of theory and disappear before the real friction starts.
+                        Unfiltered Advisory exists to do the opposite.
+                    </div>
+                </div>
+
+                <div class="story-body">
+                    <p>
+                        I’m Mike Thomas, founder of <strong>Unfiltered Advisory LLC</strong>. I’ve spent over 25 years
+                        inside manufacturing facilities—starting in 1999 in pharmaceutical repackaging and plastic
+                        closure manufacturing, and working my way from supervising union shifts on the floor to leading
+                        multi-million-dollar plant operations and scaling a 50-person team to a <strong>4x+ valuation exit</strong>.
+                    </p>
+                    <p>
+                        I didn’t learn operations from a slide deck. I learned it by clearing 40,000-unit backlogs,
+                        cutting 40-minute changeovers down to 16, and turning chaotic, artisan-style workflows into
+                        predictable, high-throughput systems—usually without throwing capital at the problem.
+                    </p>
+                    <p>
+                        Most consultants hand you a 60-page binder of theory and disappear before the real friction
+                        starts. I built this firm to do the opposite: give manufacturing leaders the direct, unfiltered
+                        truth about where their floor is bleeding time and margin, and then build the practical systems
+                        to fix it.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-sec career-sec">
+            <div class="container">
+                <div class="section-header">
+                    <div class="eyebrow">Where I’ve Been</div>
+                    <h2>Across high-volume plants, startups, and custom manufacturing.</h2>
+                    <p>
+                        My background spans the full spectrum of manufacturing—starting in 1999 in pharmaceutical
+                        repackaging and plastic closure manufacturing, and moving through high-volume automotive,
+                        startups, contract packaging, and custom light assembly:
+                    </p>
+                </div>
+
+                <div class="career-grid">
+                    <article class="career-card">
+                        <div class="career-meta">
+                            <span class="career-tag">Scaling for Exit</span>
+                            <span class="career-role">Director of Operations</span>
+                        </div>
+                        <h3>ODL Orthodontic Lab</h3>
+                        <div class="career-pills">
+                            <span class="career-pill">~40% Daily Output</span>
+                            <span class="career-pill">-17% Labor YoY</span>
+                            <span class="career-pill">3x+ Net Profit</span>
+                            <span class="career-pill">4x+ Valuation Exit</span>
+                        </div>
+                        <p>
+                            Transitioned a 50-person team from artisan-style production to scalable light assembly. The
+                            result: <strong>~40% higher daily output</strong> with minimal capital, <strong>17% lower
+                            labor requirements YoY</strong>, <strong>3x+ net profitability</strong>, and a
+                            <strong>4x+ valuation increase</strong> leading to a strategic acquisition.
+                        </p>
+                    </article>
+
+                    <article class="career-card alt">
+                        <div class="career-meta">
+                            <span class="career-tag">Zero-Capital Capacity</span>
+                            <span class="career-role">IE &amp; Manufacturing Control Leader</span>
+                        </div>
+                        <h3>Sumitomo Rubber USA</h3>
+                        <div class="career-pills">
+                            <span class="career-pill">3,500 → 8,000 Tires/Day</span>
+                            <span class="career-pill">+50% Extrusion Capacity</span>
+                            <span class="career-pill">Zero New Equipment</span>
+                        </div>
+                        <p>
+                            Led Industrial Engineering and Manufacturing Control teams through a major corporate
+                            joint venture dissolution—expanding final finish capacity from <strong>3,500 to 8,000 tires per day</strong>
+                            and boosting extrusion capacity by <strong>50%</strong>, all without buying new equipment.
+                        </p>
+                    </article>
+
+                    <article class="career-card alt">
+                        <div class="career-meta">
+                            <span class="career-tag">Startup Stabilization</span>
+                            <span class="career-role">Operations Site Leader</span>
+                        </div>
+                        <h3>EnerVenue</h3>
+                        <div class="career-pills">
+                            <span class="career-pill">OEE From Scratch</span>
+                            <span class="career-pill">22 hr → 16 hr Changeovers</span>
+                            <span class="career-pill">$10K → &lt;$1K Unplanned Spend</span>
+                        </div>
+                        <p>
+                            Built the operational backbone from scratch—establishing OEE tracking, cutting line
+                            changeovers from <strong>22 hours to 16</strong>, and slashing unexpected monthly spend from
+                            <strong>$10K to under $1K</strong>.
+                        </p>
+                    </article>
+
+                    <article class="career-card">
+                        <div class="career-meta">
+                            <span class="career-tag">Floor-Up Foundation</span>
+                            <span class="career-role">Supervisor • Area Manager • Flow Specialist</span>
+                        </div>
+                        <h3>Cooper Industries &amp; Goodyear</h3>
+                        <div class="career-pills">
+                            <span class="career-pill">Shop Floor Since 1999</span>
+                            <span class="career-pill">-40% Scrap</span>
+                            <span class="career-pill">Paper → Live MES</span>
+                        </div>
+                        <p>
+                            After starting in pharmaceutical repackaging and plastic closure manufacturing in 1999, I
+                            cut my teeth in heavy manufacturing as a Production Supervisor at Cooper Industries and an
+                            Area Manager and Flow Specialist at Goodyear—leading union teams, cutting scrap by
+                            <strong>40%</strong>, and migrating plants off paper and spreadsheets into live MES
+                            environments.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="edu-bar">
+                    <strong>Education — MBA, Norwich University</strong>
+                    <span>Bridging the gap between the shop floor and the P&amp;L.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-sec">
+            <div class="container">
+                <div class="work-header">
+                    <div class="eyebrow" style="color:#93c5fd;">How I Work</div>
+                    <h2>Still an active operator, not a career theorist.</h2>
+                    <p>When I work with a leadership team, the focus is simple:</p>
+                </div>
+
+                <div class="principles-grid">
+                    <div class="principle-box">
+                        <div class="principle-num">01</div>
+                        <h3>Fix the flow before buying the machine.</h3>
+                        <p>Capital is usually the last answer, not the first.</p>
+                    </div>
+
+                    <div class="principle-box">
+                        <div class="principle-num">02</div>
+                        <h3>Measure what actually moves the needle.</h3>
+                        <p>Clean OEE, real capacity modeling, and accountability that sticks.</p>
+                    </div>
+
+                    <div class="principle-box">
+                        <div class="principle-num">03</div>
+                        <h3>Cut the noise.</h3>
+                        <p>No jargon, no bloated retainers, and no sugarcoating the bottlenecks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-sec">
+            <div class="container">
+                <div class="contact-box">
+                    <div class="eyebrow">Let’s talk</div>
+                    <h2>If your floor feels busy but your margins aren't moving, let's talk.</h2>
+                    <p>
+                        Tell me what your operation looks like today, where growth is creating friction, and we’ll have
+                        a direct conversation about whether Unfiltered Advisory can help.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="mailto:mike@unfilteredadvisoryllc.com?subject=Unfiltered%20Advisory%20%E2%80%94%20Operations%20Inquiry" class="btn-primary" style="padding:14px 28px;font-size:16px;">
+                            Let's Talk About Your Operation
+                        </a>
+                        <a href="/#cases" class="btn-outline" style="padding:14px 24px;font-size:15px;">
+                            See Case Studies
+                        </a>
+                    </div>
+                    <div class="placeholder-note">
+                        Or email directly: <a href="mailto:mike@unfilteredadvisoryllc.com" style="color:var(--blue);text-decoration:none;font-weight:600;">mike@unfilteredadvisoryllc.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <div>© 2026 Unfiltered Advisory LLC</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/#cases">Case Studies</a>
+                <a href="/about/">About</a>
+                <span>•</span>
+                <span>Operations • Capacity • Leadership • Scale</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
