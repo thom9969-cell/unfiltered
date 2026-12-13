@@ -23,8 +23,8 @@ GITHUB_REPO = "thom9969-cell/unfiltered"
 COMPATIBILITY_DATE = "2026-09-18"
 
 # Files to sync to GitHub and Cloudflare
-SITE_ASSETS = ["index.html"]
-REPO_FILES = ["index.html", "README.md", "wrangler.jsonc", "deploy.py", ".gitignore"]
+SITE_ASSETS = ["index.html", "about/index.html"]
+REPO_FILES = ["index.html", "about/index.html", "README.md", "wrangler.jsonc", "deploy.py", ".gitignore"]
 
 
 def load_credentials():
@@ -131,7 +131,7 @@ def deploy_to_cloudflare(cf_token):
             mime_type = "text/html" if rel_path.endswith(".html") else "application/octet-stream"
             parts.append(
                 f"--{boundary}\r\n"
-                f'Content-Disposition: form-data; name="{h}"; filename="{rel_path}"\r\n'
+                f'Content-Disposition: form-data; name="{h}"; filename="{os.path.basename(rel_path)}"\r\n'
                 f"Content-Type: {mime_type}\r\n\r\n"
                 f"{b64_data}\r\n"
             )
