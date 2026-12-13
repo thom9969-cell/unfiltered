@@ -119,7 +119,8 @@ def deploy_to_cloudflare(cf_token):
         print(f"  ! Failed to start Cloudflare upload session: {status} {session_res}")
         sys.exit(1)
 
-    jwt = session_res["result"]["jwt"]
+    upload_jwt = session_res["result"]["jwt"]
+    completion_jwt = upload_jwt
     buckets = session_res["result"].get("buckets") or []
 
     # 2. Upload any new file buckets
@@ -140,23 +141,23 @@ def deploy_to_cloudflare(cf_token):
 
         upload_url = f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/workers/assets/upload?base64=true"
         up_headers = {
-            "Authorization": f"Bearer {jwt}",
+            "Authorization": f"Bearer {upload_jwt}",
             "Content-Type": f"multipart/form-data; boundary={boundary}",
         }
         up_status, up_res = http_json("POST", upload_url, up_headers, multipart_body)
-        if up_status not in (200, 201) or not up_res.get("success"):
+        if up_status not in (200, 201, 202) or not up_res.get("success"):
             print(f"  ! Asset upload failed: {up_status} {up_res}")
             sys.exit(1)
-        if up_res["result"].get("jwt"):
-            jwt = up_res["result"]["jwt"]
-        print(f"  - Uploaded {len(bucket)} changed asset(s)")
+        if isinstance(up_res.get("result"), dict) and up_res["result"].get("jwt"):
+            completion_jwt = up_res["result"]["jwt"]
+        print(f"  - Uploaded {len(bucket)} changed asset(s) (HTTP {up_status})")
 
     # 3. Finalize Worker deployment with completion JWT
     boundary = f"----CloudflareWorkerBoundary{uuid.uuid4().hex}"
     metadata = {
         "compatibility_date": COMPATIBILITY_DATE,
         "assets": {
-            "jwt": jwt,
+            "jwt": completion_jwt,
         },
     }
     body = (
