@@ -60,11 +60,37 @@
             font-weight: 900;
             letter-spacing: -0.05em;
             text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
         }
 
         .logo span { color: var(--blue); }
 
-        .btn-primary, .btn-secondary {
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color .15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .btn-primary, .btn-secondary, .btn-outline {
             display: inline-block;
             text-decoration: none;
             border: 0;
@@ -72,7 +98,19 @@
             padding: 11px 20px;
             font-weight: 700;
             cursor: pointer;
-            transition: transform .15s ease, background .15s ease, border-color .15s ease;
+            transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+        }
+
+        .btn-outline {
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: translateY(-1px);
         }
 
         .btn-primary {
@@ -625,6 +663,13 @@
             padding-left: 16px;
             color: var(--slate);
             font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .founder-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .xp-list {
@@ -702,13 +747,30 @@
         .footer-flex {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 20px;
             flex-wrap: wrap;
         }
 
-        @media (max-width: 680px) {
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 760px) {
             header { height: 70px; }
-            .nav-flex .btn-primary { display: none; }
+            .nav-right .btn-primary { display: none; }
+            .nav-links { gap: 16px; }
             .hero { padding: 78px 0 70px; }
             section.content-sec { padding: 72px 0; }
             .pivot-banner { padding: 52px 0; }
@@ -720,10 +782,17 @@
 
     <header>
         <div class="container nav-flex">
-            <div class="logo">UNFILTERED<span>.</span></div>
-            <a href="mailto:mike@unfilteredadvisoryllc.com?subject=Unfiltered%20Advisory%20%E2%80%94%20Operations%20Inquiry" class="btn-primary">
-                Let's Talk About Your Operation
-            </a>
+            <a href="/" class="logo">UNFILTERED<span>.</span></a>
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="#fix">What We Fix</a>
+                    <a href="#cases">Case Studies</a>
+                    <a href="/about/">About</a>
+                </nav>
+                <a href="mailto:mike@unfilteredadvisoryllc.com?subject=Unfiltered%20Advisory%20%E2%80%94%20Operations%20Inquiry" class="btn-primary">
+                    Let's Talk About Your Operation
+                </a>
+            </div>
         </div>
     </header>
 
@@ -864,7 +933,7 @@
             </div>
         </section>
 
-        <section class="content-sec fix-sec">
+        <section class="content-sec fix-sec" id="fix">
             <div class="container">
                 <div class="section-header">
                     <div class="eyebrow">What we fix</div>
@@ -1109,22 +1178,29 @@
             </div>
         </section>
 
-        <section class="content-sec founder-sec">
+        <section class="content-sec founder-sec" id="about">
             <div class="container founder-grid">
                 <div class="founder-copy">
-                    <div class="eyebrow">Operator first</div>
+                    <div class="eyebrow">Meet the founder</div>
                     <h2>Built from the floor, not the slide deck.</h2>
                     <p>
-                        Unfiltered Advisory is built around practical operating experience — growing manufacturing
-                        organizations, solving capacity problems, developing leaders, introducing automation, and
-                        building systems that work under real production pressure.
+                        I’m <strong>Mike Thomas</strong>, founder of <strong>Unfiltered Advisory LLC</strong>, and I’ve
+                        spent over 25 years on the manufacturing shop floor—starting in 1999 in pharmaceutical
+                        repackaging and plastic closure manufacturing, and working my way from supervising union shifts
+                        to doubling plant capacity without new capital and scaling a 50-person operation to a 4x+
+                        valuation exit.
                     </p>
                     <p>
-                        The approach is direct: understand the business, find the real constraint, build the right system,
-                        and leave the operation stronger than it was before.
+                        I’m still an active operator, not a career theorist, and I have zero interest in consultant
+                        theater or 60-page slide decks. I built this firm to give manufacturing leaders the direct,
+                        unfiltered truth about where their floor is bleeding time and margin—and to build the practical
+                        systems that actually fix it.
                     </p>
                     <div class="founder-note">
                         No canned transformation program. No bloated presentation deck. No process added just to make the process look sophisticated.
+                    </div>
+                    <div class="founder-actions">
+                        <a href="/about/" class="btn-outline">Read Full Background &amp; Track Record →</a>
                     </div>
                 </div>
 
@@ -1180,7 +1256,13 @@
     <footer>
         <div class="container footer-flex">
             <div>© 2026 Unfiltered Advisory LLC</div>
-            <div>Operations • Capacity • Leadership • Scale</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="#cases">Case Studies</a>
+                <a href="/about/">About</a>
+                <span>•</span>
+                <span>Operations • Capacity • Leadership • Scale</span>
+            </div>
         </div>
     </footer>
 </body>
